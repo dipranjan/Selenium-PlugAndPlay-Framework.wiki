@@ -1,14 +1,5 @@
 First we will create a class to connect to cloudmqtt and publish the messages. We will be using Paho MQTT v3.1 Client blocking API.
-
-`package messagingServices;
-import org.eclipse.paho.client.mqttv3.*;
-import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
-import java.net.URI;
-import java.net.URISyntaxException;
-
-public class mqttMessagingServices2 implements MqttCallback {
-
-    private final static int qos = 2;
+`private final static int qos = 2;
     private static String topic = "sensor/temp";
     private static final String serverUri = "tcp://m15.cloudmqtt.com:13742";
     private static final String username = "usovaehm";
@@ -28,10 +19,9 @@ public class mqttMessagingServices2 implements MqttCallback {
 	} catch (MqttException e) {
 		// TODO Auto-generated catch block
 		e.printStackTrace();
-	}      
+	}   
     	
-    }
-    
+    }    
     public static void PublishMessage(String payload) {
     	try {
 	    	connect();
@@ -40,18 +30,7 @@ public class mqttMessagingServices2 implements MqttCallback {
 	        client.publish(topic, message); // Blocking publish
     	}
     	catch(Exception e) {}
-    }
-	public void connectionLost(Throwable cause) {
-		// TODO Auto-generated method stub		
-	}
-	public void messageArrived(String topic, MqttMessage message) throws MqttException {
-        System.out.println(String.format("[%s] %s", topic, new String(message.getPayload())));
-    }
-	public void deliveryComplete(IMqttDeliveryToken token) {
-		
-	}  
-}
-`
+    }`
 
 ## TestNG listeners
 If you have used TestNG or implemented Extent/Allure reporting with TestNG then you already are aware of the listener classes. In short  TestNG listener always extends org.testng.ITestNGListener and TestNG provides many listener [types](https://www.swtestacademy.com/how-to-use-testng-listeners/).
