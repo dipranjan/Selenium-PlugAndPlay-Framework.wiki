@@ -45,6 +45,23 @@ Some of the methods which we have used from ITestListener are as follows:
 * **onFinish** is invoked after all the tests have run and all their Configuration methods have been called.
 
 We will use these methods to send data to the messaging system as per the suite progression.
+```java  
+public class Listener extends ScreenShot implements ITestListener, ISuiteListener{
 
+	public void onTestStart(ITestResult result) {
+		log.debug(result.getName().toUpperCase()+" Started");
+		mqttMessagingServices2.PublishMessage(result.getName().toUpperCase()+" Started");
+	}
 
+	public void onTestSuccess(ITestResult result) {
+		log.debug(result.getName().toUpperCase()+" Passed");
+		String path = ScreenShot.TakeScreenShot();
+		mqttMessagingServices2.PublishMessage(result.getName().toUpperCase()+" Passed");
+	}
 
+	public void onTestFailure(ITestResult result) {
+		log.error(result.getName().toUpperCase()+" Failed ::" + result.getThrowable().getMessage().toString());
+		
+	}
+
+```
