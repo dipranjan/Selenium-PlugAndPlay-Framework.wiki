@@ -4,16 +4,7 @@ The entire architecture can be broken down into 3 components:
 * Receiving system
 
 ## TestNG listeners
-If you have used TestNG or implemented Extent/Allure reporting with TestNG then you already are aware of the listener classes. In short  TestNG listener always extends org.testng.ITestNGListener and TestNG provides us below listener types:
-*     IExecutionListener
-*     IAnnotationTransformer
-*     ISuiteListener
-*     ITestListener
-*     IConfigurationListener
-*     IMethodInterceptor
-*     IInvokedMethodListener
-*     IHookable
-*     IReporter
+If you have used TestNG or implemented Extent/Allure reporting with TestNG then you already are aware of the listener classes. In short  TestNG listener always extends org.testng.ITestNGListener and TestNG provides many listener [types](https://www.swtestacademy.com/how-to-use-testng-listeners/).
 
 Some of the methods which we have used from ITestListener are as follows:
 * **onStart** is invoked after the test class is instantiated and before any configuration method is called.
@@ -21,6 +12,6 @@ Some of the methods which we have used from ITestListener are as follows:
 * **onTestFailure** is invoked on failure of a test.
 * **onTestSkipped** is invoked whenever a test is skipped.
 * **onTestFailedButWithinSuccessPercentage** is invoked each time a method fails but is within the success percentage requested.
+* **onFinish** is invoked after all the tests have run and all their Configuration methods have been called.
 
-
-    onFinish is invoked after all the tests have run and all their Configuration methods have been called.
+We will use these methods to send data to the messaging system as per the suite progression.
