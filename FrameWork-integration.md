@@ -1,5 +1,5 @@
 First we will create a class to connect to cloudmqtt and publish the messages. We will be using Paho MQTT v3.1 Client blocking API.
-`   
+```java  
     public static void connect() {
     	MqttConnectOptions conOpt = new MqttConnectOptions();
         conOpt.setCleanSession(true);
@@ -24,7 +24,7 @@ First we will create a class to connect to cloudmqtt and publish the messages. W
     	}
     	catch(Exception e) {}
     }
-`
+```
 
 ## TestNG listeners
 If you have used TestNG or implemented Extent/Allure reporting with TestNG then you already are aware of the listener classes. In short  TestNG listener always extends org.testng.ITestNGListener and TestNG provides many listener [types](https://www.swtestacademy.com/how-to-use-testng-listeners/).
