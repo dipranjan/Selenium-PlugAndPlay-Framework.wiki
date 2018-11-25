@@ -1,7 +1,7 @@
 The entire architecture can be broken down into 3 components:
-* TestNG listeners
-* Messaging System
-* Receiving system
+* Install and Start a MQTT Broker -- We will use [cloudmqtt](https://www.cloudmqtt.com/)broker [free plan]
+* Write an application that publishes messages -- This will be done by Paho MQTT in the mqttMessagingServices class
+* Write an application that consumes messages -- This will be done by the android app
 
 ## TestNG listeners
 If you have used TestNG or implemented Extent/Allure reporting with TestNG then you already are aware of the listener classes. In short  TestNG listener always extends org.testng.ITestNGListener and TestNG provides many listener [types](https://www.swtestacademy.com/how-to-use-testng-listeners/).
@@ -20,8 +20,5 @@ We will use these methods to send data to the messaging system as per the suite 
 MQTT (MQ Telemetry Transport) is a lightweight publish/subscribe messaging protocol. MQTT is used a lot in the Internet of Things applications, since it has been designed to run on remote locations with system with small footprint.
 The MQTT 3.1 is an OASIS standard, and you can find all the information at [http://mqtt.org/](http://mqtt.org/)
 
-This article will guide you into the various steps to run your first MQTT application:
+The 
 
-*     Install and Start a MQTT Broker
-*     Write an application that publishes messages
-*     Write an application that consumes messages
