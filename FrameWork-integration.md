@@ -1,16 +1,11 @@
 First we will create a class to connect to cloudmqtt and publish the messages. We will be using Paho MQTT v3.1 Client blocking API.
 
 `package messagingServices;
-
 import org.eclipse.paho.client.mqttv3.*;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
-
 import java.net.URI;
 import java.net.URISyntaxException;
 
-/**
- * A sample application that demonstrates how to use the Paho MQTT v3.1 Client blocking API.
- */
 public class mqttMessagingServices2 implements MqttCallback {
 
     private final static int qos = 2;
