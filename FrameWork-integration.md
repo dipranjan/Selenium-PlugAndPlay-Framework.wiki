@@ -63,5 +63,6 @@ public class Listener extends ScreenShot implements ITestListener, ISuiteListene
 		log.error(result.getName().toUpperCase()+" Failed ::" + result.getThrowable().getMessage().toString());
 		
 	}
+// so on.. add for other methods
 
 ```
