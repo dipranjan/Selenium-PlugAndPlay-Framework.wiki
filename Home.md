@@ -9,3 +9,5 @@ Selenium-PlugAndPlay-Framework and Automation Live are the two projects which im
     * Extent or Allure report -- pending
     * Support for headless browsers
     * Log4j logging capabilities
+    * Connect & publish messages to CloudMQTT
+
