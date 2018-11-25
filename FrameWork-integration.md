@@ -1,7 +1,7 @@
 First we will create a class to connect to cloudmqtt and publish the messages. We will be using Paho MQTT v3.1 Client blocking API.
 ```java  
     private final static int qos = 2;
-    private static String topic = "sensor/temp";
+    private static String topic = "###";
     private static final String serverUri = "tcp://m15.cloudmqtt.com:13742";
     private static final String username = "######";
     private static final String password = "######";
