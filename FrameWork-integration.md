@@ -3,8 +3,8 @@ First we will create a class to connect to cloudmqtt and publish the messages. W
     private final static int qos = 2;
     private static String topic = "sensor/temp";
     private static final String serverUri = "tcp://m15.cloudmqtt.com:13742";
-    private static final String username = "usovaehm";
-    private static final String password = "qyYbtNQ3lCIs";
+    private static final String username = "######";
+    private static final String password = "######";
     private static final String clientId = "MQTT-Java-Example";
     private static MqttClient client;
     public static void connect() {
