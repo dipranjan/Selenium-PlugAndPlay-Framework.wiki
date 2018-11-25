@@ -1,10 +1,23 @@
 First we will create a class to connect to cloudmqtt and publish the messages. We will be using Paho MQTT v3.1 Client blocking API.
 
-`    private final static int qos = 2;
+`package messagingServices;
+
+import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+
+/**
+ * A sample application that demonstrates how to use the Paho MQTT v3.1 Client blocking API.
+ */
+public class mqttMessagingServices2 implements MqttCallback {
+
+    private final static int qos = 2;
     private static String topic = "sensor/temp";
     private static final String serverUri = "tcp://m15.cloudmqtt.com:13742";
-    private static final String username = "########";
-    private static final String password = "######";
+    private static final String username = "usovaehm";
+    private static final String password = "qyYbtNQ3lCIs";
     private static final String clientId = "MQTT-Java-Example";
     private static MqttClient client;
     
@@ -13,7 +26,6 @@ First we will create a class to connect to cloudmqtt and publish the messages. W
         conOpt.setCleanSession(true);
         conOpt.setUserName(username);
         conOpt.setPassword(password.toCharArray());
-
        try {
     	   client = new MqttClient(serverUri, clientId, new MemoryPersistence());
     	   client.connect(conOpt);
@@ -21,7 +33,8 @@ First we will create a class to connect to cloudmqtt and publish the messages. W
 	} catch (MqttException e) {
 		// TODO Auto-generated catch block
 		e.printStackTrace();
-	}   	
+	}      
+    	
     }
     
     public static void PublishMessage(String payload) {
@@ -39,8 +52,10 @@ First we will create a class to connect to cloudmqtt and publish the messages. W
 	public void messageArrived(String topic, MqttMessage message) throws MqttException {
         System.out.println(String.format("[%s] %s", topic, new String(message.getPayload())));
     }
-	public void deliveryComplete(IMqttDeliveryToken token) {		
+	public void deliveryComplete(IMqttDeliveryToken token) {
+		
 	}  
+}
 `
 
 ## TestNG listeners
